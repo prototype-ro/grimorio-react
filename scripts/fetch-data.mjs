@@ -1,5 +1,6 @@
-// Gera src/data/cards-data.json a partir da API publica do Scryfall.
-// Uso: node scripts/fetch-data.mjs
+// Gera backend/src/main/resources/data/cards-data.json a partir da API publica do Scryfall.
+// O backend usa esse arquivo para popular o MongoDB na primeira execucao.
+// Uso (na raiz do repositorio): node scripts/fetch-data.mjs
 import { writeFileSync, mkdirSync } from 'node:fs'
 
 const DECKS = [
@@ -76,7 +77,8 @@ const decks = DECKS.map((d, i) => ({
   cards: [...new Set(d.cards)].map((n) => byName.get(n)).filter(Boolean),
 }))
 
-mkdirSync('src/data', { recursive: true })
-writeFileSync('src/data/cards-data.json', JSON.stringify({ cards, decks }, null, 2))
+const OUT = 'backend/src/main/resources/data'
+mkdirSync(OUT, { recursive: true })
+writeFileSync(`${OUT}/cards-data.json`, JSON.stringify({ cards, decks }, null, 2))
 console.log(`${cards.length} cartas, ${decks.length} decks`)
 if (missing.length) console.log('Nao encontradas:', missing)

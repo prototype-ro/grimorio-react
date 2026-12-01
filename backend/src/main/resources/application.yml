@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: grimorio-api
+  # Lê backend/.env (se existir) como arquivo de propriedades. Variáveis de ambiente têm prioridade.
+  config:
+    import: optional:file:.env[.properties]
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/grimorio}
+    database: ${MONGODB_DATABASE:grimorio}
+
+server:
+  port: ${PORT:8080}
+
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:4173}
+
+grimorio:
+  # Popula o banco com data/cards-data.json quando as coleções estão vazias.
+  seed: ${GRIMORIO_SEED:true}

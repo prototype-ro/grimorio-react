@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Credenciais (MongoDB Atlas etc.)
+.env
+.env.*
+!.env.example
+
+# Build do backend
+target
